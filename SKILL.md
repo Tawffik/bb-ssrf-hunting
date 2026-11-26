@@ -157,3 +157,17 @@ It is: map server-side network capability → identify validation/resolution/req
 
 ---
 _Synced from Notion Bug Bounty Methodology OS · agent skill ready · authorized research only._
+
+## Fix patterns (remediation guidance)
+
+Confirmed findings should close with these controls (adapted from the [AgntX-Hunter](https://github.com/Monesgoda/AgntX-Hunter) `ssrf` playbook, MIT License, Copyright (c) 2026 mones goda mohamed, reviewed at commit 59056b9):
+
+- Allowlist permitted URL schemes (https only), hosts, and ports rather than blocklisting.
+- Resolve DNS and verify the resolved IP is not RFC 1918 / loopback / link-local before fetching; re-verify on every redirect hop (pairs with the redirect methodology above).
+- Route outbound fetches through a dedicated egress proxy or segment that cannot reach internal services.
+- Disable unused URL schemes in HTTP client libraries.
+- Return opaque responses for non-critical fetch features (never reflect the fetched body).
+- Network-level control: block the server from initiating connections to internal networks.
+
+False-positive addition (same source): a redirect to an internal host that returns only a generic error page, with no content and no capability gained, is not necessarily exploitable.
+
